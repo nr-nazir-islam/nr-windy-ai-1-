@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071521">
+<title>NR WINDY AI 2.0 — Weather Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#071521;--panel:#102332;--panel2:#152c3d;--line:#294252;--text:#edf7fc;--muted:#91a9b9;--cyan:#42d2e9;--blue:#66a9ff;--green:#5dd6a0;--amber:#ffc16c;--red:#ff7882}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Hind Siliguri",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{height:68px;position:sticky;top:0;z-index:1200;background:#0b1c29f5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 20px;backdrop-filter:blur(14px)}.brand{font-weight:800;font-size:21px;white-space:nowrap;letter-spacing:.4px}.brand b{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:-3px}.search{position:relative;display:flex;max-width:500px;flex:1}.search input{width:100%;background:#172d3c;border:1px solid #345062;border-radius:10px;padding:11px 85px 11px 13px;color:white;outline:0}.search input:focus{border-color:var(--cyan)}.search button{position:absolute;right:5px;top:5px;padding:6px 11px;border:0;border-radius:7px;background:var(--cyan);color:#06212b;font-weight:800}.actions{margin-left:auto;display:flex;gap:7px}.btn{border:1px solid #345064;background:#172d3c;color:#e9f5fb;border-radius:9px;padding:9px 12px}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06212b;font-weight:800}.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 68px)}.side{background:#0a1a26;border-right:1px solid var(--line);padding:15px 11px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}.navlabel{font-size:10px;letter-spacing:1.5px;color:#7994a7;margin:14px 9px 7px}.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:#c7d9e4;border:0;border-radius:9px;padding:10px 11px;margin:2px 0;font-size:12px}.nav:hover,.nav.active{background:#17394b;color:white}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ic{width:19px;text-align:center;font-size:15px}.sideinfo{margin:20px 5px 5px;padding:11px;border:1px solid var(--line);border-radius:10px;color:#8199a9;font-size:10px;line-height:1.7}.main{padding:21px;max-width:1650px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.7px}.head h1{font-size:24px;margin:5px 0}.muted{color:var(--muted);font-size:12px;line-height:1.6}.update{text-align:right;color:var(--muted);font-size:10px}.grid{display:grid;gap:13px}.current-grid{grid-template-columns:1.3fr repeat(4,1fr);margin-bottom:13px}.card{background:linear-gradient(145deg,#132b3b,#0e202d);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}.ct{font-size:11px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:7px}.current{position:relative;overflow:hidden}.current:after{content:"";position:absolute;width:150px;height:150px;right:-65px;top:-70px;border-radius:50%;background:#42d2e91a}.place{font-size:13px;margin-top:13px;color:#dceaf2}.temp-row{display:flex;align-items:center;gap:10px}.temp{font-size:50px;font-weight:800;letter-spacing:-3px}.wxicon{font-size:37px}.cond{font-size:13px}.subline{font-size:10px;color:var(--muted);margin-top:5px}.metric{display:flex;align-items:center;gap:10px;margin-top:18px}.metric .mi{font-size:22px}.metric strong{font-size:22px;display:block}.metric small{font-size:10px;color:var(--muted)}.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:13px}.mapcard{padding:0;overflow:hidden}.maptop{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.maptop strong{font-size:13px}.layerbuttons{display:flex;gap:5px;flex-wrap:wrap}.layerbuttons button{border:1px solid var(--line);border-radius:7px;background:#193344;color:#d9e8f1;padding:7px 9px;font-size:10px}.layerbuttons button.active{background:#087d9d;border-color:#087d9d;color:white}#map{height:440px;background:#172a38}.mapcaption{font-size:10px;color:var(--muted);padding:8px 13px}.stack{display:grid;gap:13px;align-content:start}.details{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}.detail small{display:block;color:var(--muted);font-size:10px}.detail b{display:block;font-size:16px;margin-top:4px}.aqi{font-size:30px;font-weight:800;margin-top:8px}.bar{height:7px;background:#2a4050;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:10%;background:var(--green)}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.days{grid-template-columns:repeat(7,minmax(78px,1fr));margin:11px 0 14px}.day{text-align:center;padding:13px 5px}.day small{font-size:10px;color:var(--muted)}.day .ico{font-size:24px;margin:8px 0}.day b{font-size:14px;display:block}.chartbox{height:220px;margin-top:13px}.sectiontitle{font-size:16px;margin:20px 0 10px}.hours{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px}.hour{min-width:76px;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#172f40}.hour small{font-size:10px;color:var(--muted)}.hour span{display:block;font-size:19px;margin:7px}.hour b{font-size:14px}.twocol{grid-template-columns:1fr 1fr}.threecol{grid-template-columns:repeat(3,1fr)}.tag{font-size:9px;border:1px solid #3b586a;border-radius:20px;padding:4px 7px;color:#a8c2d1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px;min-width:560px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}.chat{position:sticky;top:85px}.chathead{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#169fb7,#3d66d9);font-size:19px}.chathead b{display:block;font-size:13px}.chathead small{font-size:10px;color:var(--green)}.log{height:290px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin:13px 0}.bubble{max-width:95%;padding:10px 12px;border-radius:12px;font-size:11px;line-height:1.7;white-space:pre-wrap}.bot{background:#1b384b;align-self:flex-start;border-bottom-left-radius:3px}.user{background:#08617b;align-self:flex-end;border-bottom-right-radius:3px}.chatform{display:flex;gap:6px}.chatform input{min-width:0;flex:1;background:#0b1d29;border:1px solid #345063;color:white;border-radius:9px;padding:10px;outline:0}.chatform button{background:var(--cyan);color:#06212b;border:0;border-radius:9px;padding:0 14px;font-weight:800}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.chips button{font-size:10px;background:transparent;border:1px solid #355265;color:#abc3d1;border-radius:20px;padding:6px 8px}.note{border-left:3px solid var(--amber);background:#30291e;color:#f1d6a8;border-radius:7px;padding:10px 12px;font-size:10px;line-height:1.6}.status{font-size:10px;color:var(--muted)}.loading{color:var(--muted);font-size:11px}.field{background:#0c1e2a;color:white;border:1px solid #355064;border-radius:8px;padding:9px}.foot{text-align:center;color:#728b9d;font-size:10px;line-height:1.8;padding:25px 8px}.wind-arrow{font-size:19px;text-shadow:0 1px 4px #000;display:block}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3000;background:#1d394b;border:1px solid #456478;border-radius:9px;padding:10px 14px;font-size:11px;max-width:90vw}
+@media(max-width:1100px){.current-grid{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}.chat{position:static}.shell{grid-template-columns:190px 1fr}}
+@media(max-width:700px){.top{height:auto;min-height:62px;padding:9px 11px;gap:9px;flex-wrap:wrap}.brand{font-size:18px}.search{order:3;flex-basis:100%;max-width:none}.actions .btn{font-size:10px;padding:8px}.shell{display:block}.side{position:sticky;top:95px;z-index:900;height:auto;display:flex;overflow-x:auto;padding:7px;border:0;border-bottom:1px solid var(--line);gap:3px}.navlabel,.sideinfo{display:none}.nav{white-space:nowrap;width:auto;padding:8px;font-size:10px}.main{padding:13px}.head h1{font-size:21px}.current-grid{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:12px}.temp{font-size:42px}.metric strong{font-size:19px}.stack{grid-template-columns:1fr}#map{height:340px}.days{grid-template-columns:repeat(7,88px);overflow-x:auto}.twocol,.threecol{grid-template-columns:1fr}.chartbox{height:200px}.update{max-width:90px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">NR <b>WINDY AI</b><small>WEATHER INTELLIGENCE • V2.1</small></div>
+ <form class="search" id="searchForm"><input id="searchInput" placeholder="শহর, দেশ বা এলাকার নাম খুঁজুন..." autocomplete="off"><button>Search</button></form>
+ <div class="actions"><button class="btn" id="locBtn">◎ অবস্থান</button><button class="btn primary" id="refreshBtn">↻ Refresh</button></div>
+</header>
+<div class="shell">
+<aside class="side">
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="overview"><span class="ic">◫</span> Overview</button>
+ <button class="nav" data-page="weatherMap"><span class="ic">⌖</span> Weather Map</button>
+ <button class="nav" data-page="forecast"><span class="ic">▥</span> Forecast</button>
+ <button class="nav" data-page="air"><span class="ic">◉</span> Air Quality</button>
+ <button class="nav" data-page="marine"><span class="ic">≈</span> Marine</button>
+ <button class="nav" data-page="history"><span class="ic">◷</span> History</button>
+ <button class="nav" data-page="ai"><span class="ic">✧</span> Weather AI</button>
+ <div class="navlabel">MAP OVERLAYS</div>
+ <button class="nav maplayer active" data-layer="wind"><span class="ic">〰</span> Wind</button>
+ <button class="nav maplayer" data-layer="temperature"><span class="ic">🌡</span> Temperature</button>
+ <button class="nav maplayer" data-layer="rain"><span class="ic">🌧</span> Rain chance</button>
+ <button class="nav maplayer" data-layer="clouds"><span class="ic">☁</span> Cloud cover</button>
+ <button class="nav maplayer" data-layer="pressure"><span class="ic">◉</span> Pressure</button>
+ <div class="sideinfo">Free data sources: Open-Meteo, RainViewer, OpenStreetMap, NASA GIBS. Internet connection required. Weather data can change; not an official emergency alert system.</div>
+</aside>
+<main class="main">
+<section class="page active" id="overview">
+ <div class="head"><div><div class="eyebrow">LIVE WEATHER INTELLIGENCE</div><h1 id="locationTitle">ঢাকা, বাংলাদেশ</h1><div class="muted" id="dateText">আবহাওয়ার তথ্য লোড হচ্ছে...</div></div><div class="update" id="updated">ডেটা আপডেট: --</div></div>
+ <div class="grid current-grid">
+  <div class="card current"><div class="ct">বর্তমান আবহাওয়া <span class="tag">LIVE DATA</span></div><div class="place" id="place">ঢাকা</div><div class="temp-row"><div class="temp" id="temp">--°</div><div class="wxicon" id="wxicon">🌤️</div></div><div class="cond" id="condition">লোড হচ্ছে...</div><div class="subline" id="minmax">আজ সর্বোচ্চ --° / সর্বনিম্ন --°</div></div>
+  <div class="card"><div class="ct">বাতাসের গতি <span>💨</span></div><div class="metric"><span class="mi">〰️</span><div><strong id="wind">--</strong><small>km/h</small></div></div><div class="subline" id="winddir">দিক: --</div></div>
+  <div class="card"><div class="ct">বৃষ্টির সম্ভাবনা <span>🌧</span></div><div class="metric"><span class="mi">💧</span><div><strong id="rain">--%</strong><small>Probability</small></div></div><div class="subline" id="rainmm">বৃষ্টিপাত: -- mm</div></div>
+  <div class="card"><div class="ct">আর্দ্রতা <span>💦</span></div><div class="metric"><span class="mi">◌</span><div><strong id="humidity">--%</strong><small>Relative humidity</small></div></div><div class="subline" id="feels">অনুভূত: --°</div></div>
+  <div class="card"><div class="ct">UV Index <span>☀️</span></div><div class="metric"><span class="mi">🔆</span><div><strong id="uv">--</strong><small>Daily maximum</small></div></div><div class="subline" id="uvtext">UV exposure indicator</div></div>
+ </div>
+ <div class="split">
+  <div class="card mapcard"><div class="maptop"><strong>⌖ Live Weather Map</strong><div class="layerbuttons"><button class="active" data-quick="wind">Wind</button><button data-quick="temperature">Temp</button><button data-quick="rain">Rain</button><button data-quick="radar">Radar</button><button data-quick="satellite">Satellite</button></div></div><div id="map"></div><div class="mapcaption">ম্যাপে ক্লিক করে অন্য স্থানের আবহাওয়া দেখুন • Map © OpenStreetMap</div></div>
+  <div class="stack">
+   <div class="card"><div class="ct">বিস্তারিত আবহাওয়া <span class="tag">CURRENT</span></div><div class="details">
+    <div class="detail"><small>বায়ুচাপ</small><b id="pressure">-- hPa</b></div><div class="detail"><small>দমকা বাতাস</small><b id="gust">-- km/h</b></div>
+    <div class="detail"><small>মেঘের পরিমাণ</small><b id="cloud">--%</b></div><div class="detail"><small>দৃশ্যমানতা</small><b id="visibility">-- km</b></div>
+    <div class="detail"><small>শিশিরাঙ্ক</small><b id="dew">--°</b></div><div class="detail"><small>বৃষ্টিপাত</small><b id="precip">-- mm</b></div>
+    <div class="detail"><small>সূর্যোদয়</small><b id="sunrise">--</b></div><div class="detail"><small>সূর্যাস্ত</small><b id="sunset">--</b></div>
+   </div></div>
+   <div class="card" id="aqiMini"><div class="ct">Air Quality <span>PM2.5 / PM10</span></div><div class="aqi" id="aqi">--</div><div class="bar"><i id="aqibar"></i></div><div class="status" id="aqitext">বাতাসের মান লোড হচ্ছে...</div><div class="details"><div class="detail"><small>PM2.5</small><b id="pm25">-- µg/m³</b></div><div class="detail"><small>PM10</small><b id="pm10">-- µg/m³</b></div></div></div>
+   <div class="note" id="weatherNote">আবহাওয়ার পূর্বাভাস সম্ভাবনাভিত্তিক। জরুরি সতর্কতার জন্য স্থানীয় সরকারি কর্তৃপক্ষের তথ্য অনুসরণ করুন।</div>
+  </div>
+ </div>
+ <div class="sectiontitle">📅 আগামী ৭ দিনের পূর্বাভাস</div><div class="grid days" id="days"><div class="card loading">লোড হচ্ছে...</div></div>
+ <div class="card"><div class="ct">পরবর্তী ২৪ ঘণ্টা • তাপমাত্রা ও বৃষ্টির সম্ভাবনা</div><div class="chartbox"><canvas id="mainChart"></canvas></div></div>
+ <div class="sectiontitle">🕒 ঘণ্টাভিত্তিক পূর্বাভাস</div><div class="hours" id="hours"></div>
+</section>
+
+<section class="page" id="weatherMap">
+ <div class="head"><div><div class="eyebrow">INTERACTIVE MAP LAYERS</div><h1>Weather Map</h1><div class="muted">বিভিন্ন আবহাওয়া লেয়ার নির্বাচন করুন।</div></div></div>
+ <div class="card mapcard"><div class="maptop"><strong>Map Controls</strong><div class="layerbuttons"><button class="active" data-quick="wind">Wind</button><button data-quick="temperature">Temperature</button><button data-quick="rain">Rain</button><button data-quick="clouds">Clouds</button><button data-quick="pressure">Pressure</button><button data-quick="radar">Radar</button><button data-quick="satellite">Satellite</button><button data-quick="base">Base map</button></div></div><div id="mapAlt" style="height:530px;background:#172a38"></div><div class="mapcaption" id="mapInfo">Map layers use available public data. Some overlays may have regional coverage or update delays.</div></div>
+ <div class="grid twocol" style="margin-top:13px"><div class="card"><div class="ct">Legend</div><div class="details"><div class="detail"><small>Temperature</small><b style="color:#ff9a70">Warm → Cool</b></div><div class="detail"><small>Rain probability</small><b style="color:#72baff">0–100%</b></div><div class="detail"><small>Wind</small><b>km/h + direction</b></div><div class="detail"><small>Radar</small><b>RainViewer tiles</b></div></div></div><div class="card"><div class="ct">Data information</div><p class="muted">Open-Meteo point forecasts are visualized on the map as sampled location markers. Radar imagery is supplied by RainViewer. Satellite imagery is provided by NASA GIBS when available.</p></div></div>
+</section>
+
+<section class="page" id="forecast">
+ <div class="head"><div><div class="eyebrow">FORECAST CENTER</div><h1>বিস্তারিত আবহাওয়ার পূর্বাভাস</h1><div class="muted">ঘণ্টা, দিন, বৃষ্টি, বাতাস ও সূর্যের সময়।</div></div></div>
+ <div class="grid threecol">
+  <div class="card"><div class="ct">আজ সর্বোচ্চ</div><div class="aqi" id="fmax">--°</div><div class="status">Temperature</div></div>
+  <div class="card"><div class="ct">আজ সর্বনিম্ন</div><div class="aqi" id="fmin">--°</div><div class="status">Temperature</div></div>
+  <div class="card"><div class="ct">সর্বোচ্চ বৃষ্টির সম্ভাবনা</div><div class="aqi" id="frain">--%</div><div class="status">Today</div></div>
+ </div>
+ <div class="sectiontitle">১০ দিনের পূর্বাভাস</div><div class="card tablewrap"><table><thead><tr><th>দিন</th><th>আবহাওয়া</th><th>সর্বোচ্চ</th><th>সর্বনিম্ন</th><th>বৃষ্টি সম্ভাবনা</th><th>বৃষ্টিপাত</th><th>UV Max</th><th>সূর্যোদয়</th><th>সূর্যাস্ত</th></tr></thead><tbody id="forecastTable"><tr><td colspan="9">লোড হচ্ছে...</td></tr></tbody></table></div>
+ <div class="sectiontitle">Hourly forecast</div><div class="card"><div class="chartbox"><canvas id="forecastChart"></canvas></div></div>
+</section>
+
+<section class="page" id="air">
+ <div class="head"><div><div class="eyebrow">ATMOSPHERIC MONITOR</div><h1>Air Quality & Pollution</h1><div class="muted">Open-Meteo Air Quality API থেকে পাওয়া সর্বশেষ মডেল ডেটা।</div></div></div>
+ <div class="grid threecol">
+  <div class="card"><div class="ct">US AQI</div><div class="aqi" id="airUs">--</div><div class="status" id="airUsText">--</div></div>
+  <div class="card"><div class="ct">European AQI</div><div class="aqi" id="airEu">--</div><div class="status" id="airEuText">--</div></div>
+  <div class="card"><div class="ct">PM2.5</div><div class="aqi" id="airPm">--</div><div class="status">µg/m³</div></div>
+ </div>
+ <div class="grid twocol" style="margin-top:13px">
+  <div class="card"><div class="ct">Pollutant concentrations</div><div class="details" id="pollutants"></div></div>
+  <div class="card"><div class="ct">Other atmospheric indicators</div><div class="details" id="airOther"></div></div>
+ </div>
+ <div class="note" style="margin-top:13px">AQI শ্রেণিবিভাগ নির্দেশক মাত্র। সংবেদনশীলতা ও স্থানীয় স্বাস্থ্য নির্দেশনা বিবেচনা করুন। এই ডেটা সরাসরি সরকারি স্টেশন পরিমাপ নাও হতে পারে।</div>
+</section>
+
+<section class="page" id="marine">
+ <div class="head"><div><div class="eyebrow">OCEAN & COASTAL CONDITIONS</div><h1>Marine Forecast</h1><div class="muted">ঢেউ, swell, wave period ও সমুদ্রপৃষ্ঠের তাপমাত্রা।</div></div></div>
+ <div class="grid threecol">
+  <div class="card"><div class="ct">Significant wave height</div><div class="aqi" id="wave">-- m</div><div class="status">সমুদ্রের ঢেউ</div></div>
+  <div class="card"><div class="ct">Swell height</div><div class="aqi" id="swell">-- m</div><div class="status">দীর্ঘ তরঙ্গ</div></div>
+  <div class="card"><div class="ct">Wave period</div><div class="aqi" id="period">-- s</div><div class="status">তরঙ্গের সময়</div></div>
+ </div>
+ <div class="grid twocol" style="margin-top:13px">
+  <div class="card"><div class="ct">Marine details</div><div class="details"><div class="detail"><small>Wave direction</small><b id="wavedir">--</b></div><div class="detail"><small>Wind wave height</small><b id="windwave">-- m</b></div><div class="detail"><small>Swell direction</small><b id="swelldir">--</b></div><div class="detail"><small>Sea surface temperature</small><b id="seatem">-- °C</b></div></div></div>
+  <div class="card"><div class="ct">Marine data note</div><p class="muted" id="marineNote">Marine API coverage is best offshore. Inland places may return missing values. This is not navigation advice.</p></div>
+ </div>
+ <div class="sectiontitle">পরবর্তী ২৪ ঘণ্টার ঢেউ</div><div class="card"><div class="chartbox"><canvas id="marineChart"></canvas></div></div>
+</section>
+
+<section class="page" id="history">
+ <div class="head"><div><div class="eyebrow">PAST WEATHER</div><h1>Historical Weather</h1><div class="muted">গত ৭ দিনের পর্যবেক্ষণভিত্তিক পুনর্বিশ্লেষিত ডেটা।</div></div><button class="btn primary" id="historyLoad">Load history</button></div>
+ <div class="card"><div class="ct">Daily historical summary</div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Max temp</th><th>Min temp</th><th>Rain</th><th>Max wind</th><th>Weather</th></tr></thead><tbody id="historyTable"><tr><td colspan="6">Load history চাপুন।</td></tr></tbody></table></div></div>
+ <div class="note" style="margin-top:13px">Historical data হলো পুনর্বিশ্লেষিত আবহাওয়া ডেটা; এটি প্রতিটি স্থানের সরাসরি আবহাওয়া স্টেশনের রেকর্ড নয়। Free API-তে historical availability ও সময়সীমা সীমিত হতে পারে।</div>
+</section>
+
+<section class="page" id="ai">
+ <div class="head"><div><div class="eyebrow">WEATHER-AWARE ASSISTANT</div><h1>NR Weather AI</h1><div class="muted">নির্বাচিত স্থানের লাইভ ও forecast ডেটা বিশ্লেষণ করে উত্তর।</div></div></div>
+ <div class="grid twocol">
+  <div class="card"><div class="eyebrow">ASK YOUR WEATHER</div><h2 style="font-size:20px;margin:9px 0">আবহাওয়া সম্পর্কে যেকোনো প্রশ্ন করুন</h2><p class="muted">যেমন: বৃষ্টি কখন হতে পারে? বাতাসের গতি কত? বাইরে যাওয়ার জন্য আবহাওয়া কেমন? আগামী সপ্তাহে তাপমাত্রা কেমন থাকবে?</p><div class="chips"><button data-q="আজকের আবহাওয়া কেমন?">আজকের অবস্থা</button><button data-q="আগামীকাল বৃষ্টি হবে?">আগামীকাল বৃষ্টি?</button><button data-q="আগামী ৭ দিনের পূর্বাভাস দাও">৭ দিনের পূর্বাভাস</button><button data-q="বাতাসের অবস্থা কেমন?">বাতাস</button><button data-q="UV Index কত?">UV Index</button></div><div class="note" style="margin-top:15px">AI note: এই সংস্করণে আবহাওয়ার ডেটা-ভিত্তিক নিজস্ব প্রশ্নোত্তর ইঞ্জিন আছে। এটি বাইরের কোনো Generative AI API নয়; তাই সাধারণ কথোপকথন বা আবহাওয়ার বাইরের প্রশ্নের উত্তর দিতে পারবে না।</div></div>
+  <div class="card chat"><div class="chathead"><div class="avatar">✧</div><div><b>NR Weather AI</b><small>● Weather data connected</small></div></div><div class="log" id="chatLog"><div class="bubble bot">স্বাগতম! আমি NR Weather AI। নির্বাচিত এলাকার বর্তমান আবহাওয়া, বৃষ্টি, বাতাস, বায়ুমান ও পূর্বাভাস বিশ্লেষণ করে বলতে পারি। কী জানতে চাও?</div></div><form class="chatform" id="chatForm"><input id="chatInput" placeholder="এখানে প্রশ্ন লিখুন..." autocomplete="off"><button>➤</button></form></div>
+ </div>
+</section>
+<div class="foot">NR WINDY AI 2.1 • Independent Weather Intelligence Dashboard<br>Weather: Open-Meteo • Radar: RainViewer • Maps: OpenStreetMap • Satellite: NASA GIBS<br>Data licences and source terms apply. Not an official warning or emergency service.</div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const S={lat:23.8103,lon:90.4125,name:'ঢাকা',country:'বাংলাদেশ',forecast:null,air:null,marine:null,map:null,mapAlt:null,marker:null,markerAlt:null,gridLayer:null,gridLayerAlt:null,radar:null,radarAlt:null,satellite:null,satelliteAlt:null,base:null,baseAlt:null,layer:'wind',charts:{},history:null};
+const W={0:['পরিষ্কার আকাশ','☀️'],1:['প্রধানত পরিষ্কার','🌤️'],2:['আংশিক মেঘলা','⛅'],3:['মেঘলা','☁️'],45:['কুয়াশা','🌫️'],48:['কুয়াশা','🌫️'],51:['হালকা গুঁড়ি বৃষ্টি','🌦️'],53:['গুঁড়ি বৃষ্টি','🌦️'],55:['ঘন গুঁড়ি বৃষ্টি','🌧️'],56:['হিমশীতল গুঁড়ি বৃষ্টি','🌧️'],57:['ঘন হিমশীতল গুঁড়ি বৃষ্টি','🌧️'],61:['হালকা বৃষ্টি','🌦️'],63:['মাঝারি বৃষ্টি','🌧️'],65:['ভারী বৃষ্টি','🌧️'],66:['হিমশীতল বৃষ্টি','🌧️'],67:['ভারী হিমশীতল বৃষ্টি','🌧️'],71:['হালকা তুষারপাত','🌨️'],73:['তুষারপাত','❄️'],75:['ভারী তুষারপাত','❄️'],77:['তুষার কণা','❄️'],80:['বিক্ষিপ্ত বৃষ্টি','🌦️'],81:['বৃষ্টি','🌧️'],82:['ভারী বৃষ্টি','⛈️'],85:['তুষার ঝরনা','🌨️'],86:['ভারী তুষার ঝরনা','❄️'],95:['বজ্রঝড়','⛈️'],96:['শিলাবৃষ্টিসহ বজ্রঝড়','⛈️'],99:['তীব্র বজ্রঝড়','⛈️']};
+const wx=c=>W[c]||['পরিবর্তনশীল আবহাওয়া','🌤️'];
+// Day/night-aware icon selection. Open-Meteo current.is_day is authoritative;
+// forecast cards use each day's sunrise/sunset for the selected location.
+function wxAt(code,isDay){
+ const [desc,dayIcon]=wx(code);
+ if(isDay) return [desc,dayIcon];
+ const nightIcons={
+  0:'🌙',1:'🌙',2:'☁️🌙',3:'☁️',
+  45:'🌫️',48:'🌫️',
+  51:'🌧️',53:'🌧️',55:'🌧️',56:'🌧️',57:'🌧️',
+  61:'🌧️',63:'🌧️',65:'🌧️',66:'🌧️',67:'🌧️',
+  71:'🌨️',73:'❄️',75:'❄️',77:'🌨️',
+  80:'🌧️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',
+  95:'⛈️',96:'⛈️',99:'⛈️'
+ };
+ return [desc,nightIcons[code]||'🌙'];
+}
+function isDayAt(time,daily){
+ const date=String(time).slice(0,10);
+ const i=daily.time.indexOf(date);
+ if(i<0||!daily.sunrise?.[i]||!daily.sunset?.[i]) return true;
+ const t=new Date(time).getTime();
+ return t>=new Date(daily.sunrise[i]).getTime() && t<new Date(daily.sunset[i]).getTime();
+}
+const num=(v,d=0)=>v==null||!Number.isFinite(Number(v))?'--':Number(v).toFixed(d);
+const dir=d=>['উত্তর','উত্তর-পূর্ব','পূর্ব','দক্ষিণ-পূর্ব','দক্ষিণ','দক্ষিণ-পশ্চিম','পশ্চিম','উত্তর-পশ্চিম'][Math.round((Number(d)||0)/45)%8];
+const tm=s=>s?new Date(s).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}):'--';
+const dt=s=>new Date(s+'T12:00:00').toLocaleDateString('bn-BD',{weekday:'short',day:'numeric',month:'short'});
+function toast(s){let e=document.createElement('div');e.className='toast';e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='weatherMap')setTimeout(()=>S.mapAlt?.invalidateSize(),150);if(id==='overview')setTimeout(()=>S.map?.invalidateSize(),150)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function urlForecast(lat=S.lat,lon=S.lon){let p=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m',hourly:'temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,visibility,dew_point_2m,cloud_cover,pressure_msl,uv_index',daily:'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max',timezone:'auto',forecast_days:'10',wind_speed_unit:'kmh'});return 'https://api.open-meteo.com/v1/forecast?'+p}
+// NR WINDY AI v2.1: browser cache + request de-duplication + safe stale-data fallback.
+const NR_CACHE_VERSION='nr-windy-v21';
+const NR_CACHE_TTL={forecast:10*60*1000,air:30*60*1000,marine:30*60*1000,geocode:24*60*60*1000,grid:15*60*1000,radar:10*60*1000,history:24*60*60*1000,default:5*60*1000};
+const NR_INFLIGHT=new Map(),NR_CACHE_STATE={stale:false,hit:false};
+function cacheTTL(url){if(url.includes('/v1/forecast')&&url.includes('latitude=')&&url.includes(','))return NR_CACHE_TTL.grid;if(url.includes('/v1/forecast'))return NR_CACHE_TTL.forecast;if(url.includes('/v1/air-quality'))return NR_CACHE_TTL.air;if(url.includes('/v1/marine'))return NR_CACHE_TTL.marine;if(url.includes('/v1/search'))return NR_CACHE_TTL.geocode;if(url.includes('weather-maps.json'))return NR_CACHE_TTL.radar;if(url.includes('/v1/archive'))return NR_CACHE_TTL.history;return NR_CACHE_TTL.default}
+function cacheKey(url){return NR_CACHE_VERSION+':'+url}
+function readCache(key){try{let x=localStorage.getItem(key);return x?JSON.parse(x):null}catch(_){return null}}
+function saveCache(key,value){try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data:value}))}catch(_){/* Browser storage may be full or disabled; live requests still work. */}}
+async function json(url){
+ const key=cacheKey(url),ttl=cacheTTL(url),cached=readCache(key);
+ if(cached&&Date.now()-cached.savedAt<ttl){NR_CACHE_STATE.hit=true;return cached.data}
+ if(NR_INFLIGHT.has(key))return NR_INFLIGHT.get(key);
+ const task=(async()=>{
+  try{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);let response;
+   try{response=await fetch(url,{signal:controller.signal,headers:{'Accept':'application/json'}})}finally{clearTimeout(timer)}
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const data=await response.json();saveCache(key,data);NR_CACHE_STATE.hit=false;return data;
+  }catch(error){
+   if(cached&&cached.data!==undefined){NR_CACHE_STATE.stale=true;return cached.data}
+   throw error;
+  }finally{NR_INFLIGHT.delete(key)}
+ })();NR_INFLIGHT.set(key,task);return task;
+}
+async function loadWeather(){
+ NR_CACHE_STATE.stale=false;NR_CACHE_STATE.hit=false;$('updated').textContent='ডেটা আপডেট হচ্ছে...';
+ try{
+  let d=await json(urlForecast());S.forecast=d;render(d);
+  await Promise.allSettled([loadAir(),loadMarine()]);
+  await updateGrid();
+  $('updated').textContent=(NR_CACHE_STATE.stale?'সংরক্ষিত ডেটা • ':'')+'সর্বশেষ: '+tm(d.current.time);
+  if(NR_CACHE_STATE.stale)toast('API সীমা/সংযোগ সমস্যায় সর্বশেষ সংরক্ষিত ডেটা দেখানো হচ্ছে');
+ }catch(e){$('updated').textContent='ডেটা পাওয়া যায়নি';$('condition').textContent='ইন্টারনেট সংযোগ পরীক্ষা করে কিছুক্ষণ পর Refresh করুন';toast('Weather data load failed: '+e.message)}
+}
+function render(d){
+ let c=d.current,D=d.daily,H=d.hourly,code=c.weather_code,[desc,ico]=wxAt(code,c.is_day===1 || (c.is_day==null && isDayAt(c.time,D))),idx=Math.max(0,H.time.findIndex(t=>t>=c.time));
+ $('locationTitle').textContent=S.name+(S.country?', '+S.country:'');$('place').textContent=S.name;$('temp').textContent=num(c.temperature_2m)+'°';$('wxicon').textContent=ico;$('condition').textContent=desc;
+ $('dateText').textContent=new Date(c.time).toLocaleString('bn-BD',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+ $('updated').textContent='সর্বশেষ: '+tm(c.time);$('minmax').textContent=`আজ সর্বোচ্চ ${num(D.temperature_2m_max[0])}° / সর্বনিম্ন ${num(D.temperature_2m_min[0])}°`;
+ $('wind').textContent=num(c.wind_speed_10m);$('winddir').textContent=`দিক: ${dir(c.wind_direction_10m)} (${num(c.wind_direction_10m)}°)`;
+ $('rain').textContent=num(H.precipitation_probability[idx])+'%';$('rainmm').textContent='বর্তমান বৃষ্টিপাত: '+num(c.precipitation,1)+' mm';
+ $('humidity').textContent=num(c.relative_humidity_2m)+'%';$('feels').textContent='অনুভূত: '+num(c.apparent_temperature)+'°';$('uv').textContent=num(D.uv_index_max[0],1);
+ $('pressure').textContent=num(c.pressure_msl)+' hPa';$('gust').textContent=num(c.wind_gusts_10m)+' km/h';$('cloud').textContent=num(c.cloud_cover)+'%';$('visibility').textContent=H.visibility?num(H.visibility[idx]/1000,1)+' km':'--';$('dew').textContent=H.dew_point_2m?num(H.dew_point_2m[idx])+'°':'--';$('precip').textContent=num(c.precipitation,1)+' mm';$('sunrise').textContent=tm(D.sunrise[0]);$('sunset').textContent=tm(D.sunset[0]);
+ $('fmax').textContent=num(D.temperature_2m_max[0])+'°';$('fmin').textContent=num(D.temperature_2m_min[0])+'°';$('frain').textContent=num(D.precipitation_probability_max[0])+'%';
+ renderDays(d);renderHours(d);renderForecastTable(d);renderCharts(d);if(S.marker)S.marker.setLatLng([S.lat,S.lon]);if(S.markerAlt)S.markerAlt.setLatLng([S.lat,S.lon]);
+}
+function renderDays(d){$('days').innerHTML=d.daily.time.slice(0,7).map((t,i)=>{let [desc,ico]=wx(d.daily.weather_code[i]);return `<div class="card day"><small>${i===0?'আজ':i===1?'আগামীকাল':dt(t)}</small><div class="ico">${ico}</div><b>${num(d.daily.temperature_2m_max[i])}°</b><small>${num(d.daily.temperature_2m_min[i])}°</small><small>${num(d.daily.precipitation_probability_max[i])}% বৃষ্টি</small></div>`}).join('')}
+function renderHours(d){let H=d.hourly,idx=Math.max(0,H.time.findIndex(t=>t>=d.current.time));$('hours').innerHTML=Array.from({length:30},(_,j)=>{let i=idx+j;if(i>=H.time.length)return '';let [hourDesc,hourIcon]=wxAt(H.weather_code[i],isDayAt(H.time[i],d.daily));return `<div class="hour"><small>${j===0?'এখন':tm(H.time[i])}</small><span>${hourIcon}</span><b>${num(H.temperature_2m[i])}°</b><small>বৃষ্টি ${num(H.precipitation_probability[i])}%</small><small>💨 ${num(H.wind_speed_10m[i])}</small></div>`}).join('')}
+function renderForecastTable(d){$('forecastTable').innerHTML=d.daily.time.map((t,i)=>`<tr><td>${dt(t)}</td><td>${wx(d.daily.weather_code[i])[1]} ${wx(d.daily.weather_code[i])[0]}</td><td>${num(d.daily.temperature_2m_max[i])}°C</td><td>${num(d.daily.temperature_2m_min[i])}°C</td><td>${num(d.daily.precipitation_probability_max[i])}%</td><td>${num(d.daily.precipitation_sum[i],1)} mm</td><td>${num(d.daily.uv_index_max[i],1)}</td><td>${tm(d.daily.sunrise[i])}</td><td>${tm(d.daily.sunset[i])}</td></tr>`).join('')}
+function makeChart(id,labels,datasets){if(S.charts[id])S.charts[id].destroy();let el=$(id);if(!el)return;S.charts[id]=new Chart(el,{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#c9dbe5',font:{size:10}}}},scales:{x:{ticks:{color:'#91a9b9',maxTicksLimit:9},grid:{color:'#243b4b'}},y:{ticks:{color:'#91a9b9'},grid:{color:'#243b4b'}}}}})}
+function renderCharts(d){let H=d.hourly,idx=Math.max(0,H.time.findIndex(t=>t>=d.current.time)),labels=H.time.slice(idx,idx+24).map(tm);makeChart('mainChart',labels,[{label:'Temperature °C',data:H.temperature_2m.slice(idx,idx+24),borderColor:'#42d2e9',backgroundColor:'#42d2e922',fill:true,tension:.35},{label:'Rain probability %',data:H.precipitation_probability.slice(idx,idx+24),borderColor:'#70aaff',tension:.35}]);makeChart('forecastChart',labels,[{label:'Temperature °C',data:H.temperature_2m.slice(idx,idx+24),borderColor:'#42d2e9',tension:.35},{label:'Wind km/h',data:H.wind_speed_10m.slice(idx,idx+24),borderColor:'#ffc16c',tension:.35}])}
+function aqiLabel(v){if(v==null)return ['Unavailable',''];if(v<=50)return ['Good','good'];if(v<=100)return ['Moderate','warn'];if(v<=150)return ['Unhealthy for sensitive groups','warn'];if(v<=200)return ['Unhealthy','bad'];if(v<=300)return ['Very unhealthy','bad'];return ['Hazardous','bad']}
+async function loadAir(){try{let p=new URLSearchParams({latitude:S.lat,longitude:S.lon,current:'us_aqi,european_aqi,pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,uv_index,uv_index_clear_sky',hourly:'pm10,pm2_5,us_aqi,european_aqi',timezone:'auto'});let d=await json('https://air-quality-api.open-meteo.com/v1/air-quality?'+p);S.air=d.current;let a=d.current,u=a.us_aqi,e=a.european_aqi,[lab,cls]=aqiLabel(u);$('aqi').textContent=num(u);$('aqitext').textContent=lab;$('aqitext').className='status '+cls;$('aqibar').style.width=Math.min(100,(u||0)/300*100)+'%';$('pm25').textContent=num(a.pm2_5,1)+' µg/m³';$('pm10').textContent=num(a.pm10,1)+' µg/m³';$('airUs').textContent=num(u);$('airEu').textContent=num(e);$('airPm').textContent=num(a.pm2_5,1);$('airUsText').textContent=lab;$('airEuText').textContent=aqiLabel(e)[0];$('pollutants').innerHTML=[['PM2.5',a.pm2_5,'µg/m³'],['PM10',a.pm10,'µg/m³'],['Ozone',a.ozone,'µg/m³'],['Nitrogen dioxide',a.nitrogen_dioxide,'µg/m³'],['Sulphur dioxide',a.sulphur_dioxide,'µg/m³'],['Carbon monoxide',a.carbon_monoxide,'µg/m³']].map(x=>`<div class="detail"><small>${x[0]}</small><b>${num(x[1],1)} ${x[2]}</b></div>`).join('');$('airOther').innerHTML=[['UV Index',a.uv_index],['Clear-sky UV',a.uv_index_clear_sky],['US AQI',u],['European AQI',e]].map(x=>`<div class="detail"><small>${x[0]}</small><b>${num(x[1],1)}</b></div>`).join('')}catch(e){$('aqitext').textContent='Air quality data unavailable';$('airUsText').textContent='Unavailable';$('airEuText').textContent='Unavailable'}}
+async function loadMarine(){try{let p=new URLSearchParams({latitude:S.lat,longitude:S.lon,current:'wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height,swell_wave_direction,sea_surface_temperature',hourly:'wave_height,wave_direction,wave_period,swell_wave_height,wind_wave_height',timezone:'auto',forecast_days:'3'});let d=await json('https://marine-api.open-meteo.com/v1/marine?'+p);S.marine=d;let c=d.current||{};$('wave').textContent=num(c.wave_height,1)+' m';$('swell').textContent=num(c.swell_wave_height,1)+' m';$('period').textContent=num(c.wave_period,1)+' s';$('wavedir').textContent=num(c.wave_direction)+'° '+dir(c.wave_direction);$('windwave').textContent=num(c.wind_wave_height,1)+' m';$('swelldir').textContent=num(c.swell_wave_direction)+'°';$('seatem').textContent=num(c.sea_surface_temperature,1)+' °C';if(d.hourly?.time){let i=Math.max(0,d.hourly.time.findIndex(t=>t>=d.current.time));makeChart('marineChart',d.hourly.time.slice(i,i+24).map(tm),[{label:'Wave height m',data:d.hourly.wave_height.slice(i,i+24),borderColor:'#42d2e9',tension:.3},{label:'Swell height m',data:d.hourly.swell_wave_height.slice(i,i+24),borderColor:'#70aaff',tension:.3}])}}catch(e){$('marineNote').textContent='এই স্থানে Marine API ডেটা পাওয়া যায়নি। উপকূল/সমুদ্রের কাছাকাছি স্থান নির্বাচন করে চেষ্টা করুন।';$('wave').textContent='N/A';$('swell').textContent='N/A';$('period').textContent='N/A'}}
+async function searchPlace(q){if(!q.trim())return;try{let d=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=bn&format=json');if(!d.results?.length){toast('স্থানটি পাওয়া যায়নি');return}let p=d.results[0];setLoc(p.latitude,p.longitude,p.name,p.country||'')}catch(e){toast('লোকেশন সার্চ করা যায়নি')}}
+function setLoc(lat,lon,name,country=''){S.lat=lat;S.lon=lon;S.name=name;S.country=country;[S.map,S.mapAlt].forEach(m=>{if(m)m.setView([lat,lon],7)});if(S.marker)S.marker.setLatLng([lat,lon]);if(S.markerAlt)S.markerAlt.setLatLng([lat,lon]);loadWeather()}
+function colorFor(layer,v){if(v==null)return '#9baeb9';if(layer==='temperature'){let t=Math.max(0,Math.min(40,v));return `hsl(${205-t*4},85%,57%)`}if(layer==='rain')return `hsl( ${205-(Math.min(100,v)*.65)},85%,${45+Math.min(100,v)*.15}%)`;if(layer==='clouds')return `rgba(190,205,220,${.25+Math.min(100,v)/140})`;if(layer==='pressure')return v<1000?'#65b5ff':v<1015?'#64d6ae':'#ffbd68';return '#42d2e9'}
+let NR_GRID_TIMER=null,NR_GRID_BUSY=false;function scheduleGrid(){clearTimeout(NR_GRID_TIMER);NR_GRID_TIMER=setTimeout(()=>updateGrid(),1100)}
+async function updateGrid(){if((!S.map&&!S.mapAlt)||NR_GRID_BUSY)return;NR_GRID_BUSY=true;try{let b=(S.map||S.mapAlt).getBounds(),sw=b.getSouthWest(),ne=b.getNorthEast(),lats=[],lons=[];for(let y=0;y<5;y++)for(let x=0;x<5;x++){lats.push(sw.lat+(ne.lat-sw.lat)*y/4);lons.push(sw.lng+(ne.lng-sw.lng)*x/4)}let p=new URLSearchParams({latitude:lats.join(','),longitude:lons.join(','),current:'temperature_2m,precipitation_probability,wind_speed_10m,wind_direction_10m,cloud_cover,pressure_msl',timezone:'auto'});let d=await json('https://api.open-meteo.com/v1/forecast?'+p);let arr=Array.isArray(d)?d:[d];drawGrid(arr,lats,lons)}catch(e){/* keep map responsive if grid sampling unavailable */}finally{NR_GRID_BUSY=false}}
+function drawGrid(arr,lats,lons){[S.gridLayer,S.gridLayerAlt].forEach(g=>g?.clearLayers());let groups=[S.gridLayer,S.gridLayerAlt].filter(Boolean);arr.forEach((d,i)=>{let c=d.current;if(!c)return;let v=S.layer==='wind'?c.wind_speed_10m:S.layer==='temperature'?c.temperature_2m:S.layer==='rain'?c.precipitation_probability:S.layer==='clouds'?c.cloud_cover:c.pressure_msl;let txt=S.layer==='wind'?`${num(v)} km/h`:S.layer==='temperature'?`${num(v)}°`:S.layer==='rain'?`${num(v)}%`:S.layer==='clouds'?`${num(v)}%`:`${num(v)} hPa`;let color=colorFor(S.layer,v);groups.forEach(g=>L.circleMarker([lats[i],lons[i]],{radius:13,color,fillColor:color,fillOpacity:.78,weight:1}).bindTooltip(txt,{direction:'top'}).addTo(g));if(S.layer==='wind'){let icon=L.divIcon({className:'',html:`<span class="wind-arrow" style="transform:rotate(${c.wind_direction_10m}deg)">➤</span>`,iconSize:[22,22],iconAnchor:[11,11]});groups.forEach(g=>L.marker([lats[i],lons[i]],{icon,interactive:false}).addTo(g))}})}
+function initOneMap(id){let m=L.map(id).setView([S.lat,S.lon],6);let base=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(m);let marker=L.marker([S.lat,S.lon]).addTo(m).bindPopup('NR WINDY AI • '+S.name);let grid=L.layerGroup().addTo(m);m.on('click',e=>{setLoc(e.latlng.lat,e.latlng.lng,'নির্বাচিত স্থান','');marker.setLatLng(e.latlng)});m.on('moveend',()=>scheduleGrid());return {map:m,base,marker,grid}}
+function initMaps(){let a=initOneMap('map');S.map=a.map;S.base=a.base;S.marker=a.marker;S.gridLayer=a.grid;let b=initOneMap('mapAlt');S.mapAlt=b.map;S.baseAlt=b.base;S.markerAlt=b.marker;S.gridLayerAlt=b.grid;setTimeout(()=>updateGrid(),900)}
+async function addRadar(){try{let d=await json('https://api.rainviewer.com/public/weather-maps.json');let frames=[...(d.radar?.past||[]),...(d.radar?.nowcast||[])];let f=frames[frames.length-1];if(!f)throw Error('No radar frames');let url=d.host+f.path+'/256/{z}/{x}/{y}/2/1_1.png';[S.map,S.mapAlt].forEach((m,i)=>{if(!m)return;let old=i?S.radarAlt:S.radar;old?.remove();let l=L.tileLayer(url,{opacity:.68,maxZoom:7,attribution:'Radar © RainViewer'}).addTo(m);if(i)S.radarAlt=l;else S.radar=l});$('mapInfo').textContent='Radar imagery: RainViewer • Latest available frame: '+new Date(f.time*1000).toLocaleTimeString();}catch(e){toast('Radar data এখন পাওয়া যাচ্ছে না')}}
+function addSatellite(){let date=new Date(Date.now()-2*86400000).toISOString().slice(0,10),url=`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`;[S.map,S.mapAlt].forEach((m,i)=>{if(!m)return;let old=i?S.satelliteAlt:S.satellite;old?.remove();let l=L.tileLayer(url,{opacity:.85,maxZoom:9,attribution:'Imagery © NASA GIBS'}).addTo(m);if(i)S.satelliteAlt=l;else S.satellite=l});$('mapInfo').textContent='Satellite: NASA GIBS VIIRS true-colour imagery • imagery date '+date}
+function mapLayer(layer){S.layer=layer;document.querySelectorAll('.maplayer').forEach(b=>b.classList.toggle('active',b.dataset.layer===layer));document.querySelectorAll('[data-quick]').forEach(b=>b.classList.toggle('active',b.dataset.quick===layer));if(layer==='radar'){addRadar();return}if(layer==='satellite'){addSatellite();return} [S.radar,S.radarAlt,S.satellite,S.satelliteAlt].forEach(x=>x?.remove());updateGrid();$('mapInfo').textContent='Map sample overlay: '+layer+' • Open-Meteo forecast values at sampled map points.'}
+document.querySelectorAll('.maplayer').forEach(b=>b.onclick=()=>mapLayer(b.dataset.layer));
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>mapLayer(b.dataset.quick==='base'?'wind':b.dataset.quick));
+$('searchForm').onsubmit=e=>{e.preventDefault();searchPlace($('searchInput').value)};
+$('refreshBtn').onclick=()=>loadWeather();
+$('locBtn').onclick=()=>{if(!navigator.geolocation){toast('Browser location unavailable');return}navigator.geolocation.getCurrentPosition(p=>setLoc(p.coords.latitude,p.coords.longitude,'আপনার অবস্থান',''),()=>toast('Location permission পাওয়া যায়নি'))};
+$('historyLoad').onclick=async()=>{let end=new Date();end.setDate(end.getDate()-1);let start=new Date(end);start.setDate(start.getDate()-6);let iso=x=>x.toISOString().slice(0,10);$('historyTable').innerHTML='<tr><td colspan="6">Loading historical data...</td></tr>';try{let p=new URLSearchParams({latitude:S.lat,longitude:S.lon,start_date:iso(start),end_date:iso(end),daily:'temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code',timezone:'auto'});let d=await json('https://archive-api.open-meteo.com/v1/archive?'+p);$('historyTable').innerHTML=d.daily.time.map((t,i)=>`<tr><td>${dt(t)}</td><td>${num(d.daily.temperature_2m_max[i])}°C</td><td>${num(d.daily.temperature_2m_min[i])}°C</td><td>${num(d.daily.precipitation_sum[i],1)} mm</td><td>${num(d.daily.wind_speed_10m_max[i])} km/h</td><td>${wx(d.daily.weather_code[i])[0]}</td></tr>`).join('')}catch(e){$('historyTable').innerHTML='<tr><td colspan="6">এই সময়ের historical data পাওয়া যায়নি। পরে চেষ্টা করুন।</td></tr>'}};
+function addBubble(t,who){let x=document.createElement('div');x.className='bubble '+who;x.textContent=t;$('chatLog').append(x);$('chatLog').scrollTop=$('chatLog').scrollHeight}
+function aiAnswer(q){let d=S.forecast;if(!d)return'আবহাওয়ার ডেটা এখনো লোড হয়নি।';let c=d.current,D=d.daily,H=d.hourly,lo=q.toLowerCase(),idx=Math.max(0,H.time.findIndex(t=>t>=c.time)),rainMax=Math.max(...H.precipitation_probability.slice(idx,idx+24)),rainSum=H.precipitation.slice(idx,idx+24).reduce((a,b)=>a+b,0);if(/আগামীকাল|কাল/.test(lo))return `আগামীকাল ${S.name}-এ ${wx(D.weather_code[1])[0]} হতে পারে। সর্বোচ্চ ${num(D.temperature_2m_max[1])}°C, সর্বনিম্ন ${num(D.temperature_2m_min[1])}°C। বৃষ্টির সম্ভাবনা ${num(D.precipitation_probability_max[1])}%, সম্ভাব্য বৃষ্টিপাত ${num(D.precipitation_sum[1],1)} mm।`;if(/৭ দিন|সাত দিন|সপ্তাহ|১০ দিন|দশ দিন/.test(lo))return 'দৈনিক পূর্বাভাস:\\n'+D.time.slice(0,10).map((t,i)=>`${dt(t)}: ${num(D.temperature_2m_min[i])}°–${num(D.temperature_2m_max[i])}°C, ${wx(D.weather_code[i])[0]}, বৃষ্টি ${num(D.precipitation_probability_max[i])}%`).join('\\n');if(/বৃষ্টি|rain|ছাতা/.test(lo))return `পরবর্তী ২৪ ঘণ্টায় বৃষ্টির সর্বোচ্চ সম্ভাবনা ${rainMax}%। পূর্বাভাসকৃত মোট বৃষ্টিপাত প্রায় ${num(rainSum,1)} mm। আজকের অবস্থা: ${wx(c.weather_code)[0]}।`;if(/বাতাস|wind|ঝড়/.test(lo))return `বাতাসের গতি ${num(c.wind_speed_10m)} km/h, দিক ${dir(c.wind_direction_10m)}, দমকা বাতাস ${num(c.wind_gusts_10m)} km/h। শুধু এই ডেটা দিয়ে ঝড়ের সতর্কতা নিশ্চিত করা যায় না; সরকারি সতর্কতা দেখুন।`;if(/তাপ|গরম|ঠান্ডা|temperature/.test(lo))return `বর্তমানে ${num(c.temperature_2m)}°C, অনুভূত ${num(c.apparent_temperature)}°C। আজ সর্বোচ্চ ${num(D.temperature_2m_max[0])}°C এবং সর্বনিম্ন ${num(D.temperature_2m_min[0])}°C।`;if(/আর্দ্র|humidity/.test(lo))return `আপেক্ষিক আর্দ্রতা ${num(c.relative_humidity_2m)}%, মেঘ ${num(c.cloud_cover)}%, বায়ুচাপ ${num(c.pressure_msl)} hPa।`;if(/uv|সূর্য|রোদ/.test(lo))return `আজকের সর্বোচ্চ UV Index ${num(D.uv_index_max[0],1)}। সূর্যের তীব্রতা বেশি হলে ছায়ায় থাকা ও উপযুক্ত সুরক্ষা নেওয়া ভালো। সূর্যোদয় ${tm(D.sunrise[0])}, সূর্যাস্ত ${tm(D.sunset[0])}।`;if(/বায়ু|দূষণ|aqi|air quality|pm2/.test(lo))return S.air?`US AQI ${num(S.air.us_aqi)}, European AQI ${num(S.air.european_aqi)}। PM2.5 ${num(S.air.pm2_5,1)} µg/m³, PM10 ${num(S.air.pm10,1)} µg/m³।`: 'Air Quality ডেটা পাওয়া যায়নি।';if(/ঢেউ|সমুদ্র|marine|wave/.test(lo))return S.marine?`সমুদ্রের ঢেউ ${num(S.marine.current.wave_height,1)} m, swell ${num(S.marine.current.swell_wave_height,1)} m, wave period ${num(S.marine.current.wave_period,1)} s।`: 'এই স্থানে Marine data পাওয়া যায়নি; উপকূলীয় স্থান নির্বাচন করুন।';return `বর্তমানে ${S.name}-এ ${wx(c.weather_code)[0]}। তাপমাত্রা ${num(c.temperature_2m)}°C, অনুভূত ${num(c.apparent_temperature)}°C, বাতাস ${num(c.wind_speed_10m)} km/h, আর্দ্রতা ${num(c.relative_humidity_2m)}%, বৃষ্টির সম্ভাবনা ${num(H.precipitation_probability[idx])}%। বৃষ্টি, বাতাস, UV, Air Quality বা আগামীকালের পূর্বাভাস সম্পর্কে আলাদা করে জিজ্ঞেস করতে পারো।`}
+$('chatForm').onsubmit=e=>{e.preventDefault();let q=$('chatInput').value.trim();if(!q)return;addBubble(q,'user');$('chatInput').value='';setTimeout(()=>addBubble(aiAnswer(q),'bot'),160)};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.q;$('chatForm').requestSubmit()});
+initMaps();loadWeather();
+</script>
+</body></html>
